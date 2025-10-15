@@ -1,0 +1,157 @@
+import React from "react";
+
+// 제과제빵과 소개 홈페이지 (Single-file React component)
+// 사용법: 이 파일을 GitHub 리포지토리에 추가한 뒤, Vite/CRA 같은 React 환경에 붙여 넣거나
+// GitHub Pages에 배포하세요. TailwindCSS가 설정되어 있다고 가정합니다.
+
+export default function BakeryDeptHomepage() {
+  const programs = [
+    { title: "기초 제과", desc: "반죽 이론과 기초 제과 실습(쿠키, 머핀, 간단한 케이크)" },
+    { title: "응용 제과", desc: "고급 데코, 초콜릿 및 페이스트리 응용" },
+    { title: "제빵 실습", desc: "천연발효, 식빵, 바게트, 크루아상 실습" },
+    { title: "위생 및 안전", desc: "식품 위생, HACCP 기초, 작업장 안전 교육" },
+  ];
+
+  const faculty = [
+    { name: "김정훈 교수", role: "실무 지도 및 발효 전문가", email: "kim@example.com" },
+    { name: "이수진 교수", role: "제과 데코/창작 담당", email: "lee@example.com" },
+  ];
+
+  return (
+    <div className="min-h-screen bg-gradient-to-b from-amber-50 to-white text-gray-800">
+      <header className="max-w-6xl mx-auto p-6 flex items-center justify-between">
+        <div className="flex items-center gap-4">
+          <div className="w-12 h-12 rounded-full bg-amber-400 flex items-center justify-center shadow-md">
+            <svg xmlns="http://www.w3.org/2000/svg" className="w-7 h-7 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 7h18M5 7v10a2 2 0 002 2h10a2 2 0 002-2V7" />
+            </svg>
+          </div>
+          <div>
+            <h1 className="text-xl font-bold">제과제빵과</h1>
+            <p className="text-sm text-gray-600">맛과 기술을 함께 배우는 전문 교육과정</p>
+          </div>
+        </div>
+        <nav className="hidden md:flex gap-6 text-sm">
+          <a href="#about" className="hover:underline">소개</a>
+          <a href="#programs" className="hover:underline">교육과정</a>
+          <a href="#gallery" className="hover:underline">갤러리</a>
+          <a href="#faculty" className="hover:underline">교수진</a>
+          <a href="#contact" className="hover:underline">문의</a>
+        </nav>
+        <a href="#apply" className="hidden md:inline-block bg-amber-400 text-white px-4 py-2 rounded-full shadow">지원하기</a>
+      </header>
+
+      <main className="max-w-6xl mx-auto px-6 py-12 grid gap-12">
+        {/* Hero */}
+        <section className="grid md:grid-cols-2 gap-8 items-center">
+          <div>
+            <h2 className="text-4xl sm:text-5xl font-extrabold leading-tight">제과제빵의 기술과 예술을 배웁니다.</h2>
+            <p className="mt-4 text-gray-700">기초부터 고급까지, 실무 중심의 커리큘럼으로 창의적인 제과제빵인을 키웁니다. 실습 위주 수업과 산업체 연계를 통해 취업과 창업을 지원합니다.</p>
+            <div className="mt-6 flex gap-4">
+              <a href="#programs" className="px-5 py-3 rounded-lg border border-amber-300 hover:bg-amber-50">교육과정 보기</a>
+              <a href="#contact" className="px-5 py-3 rounded-lg bg-amber-400 text-white shadow">상담 신청</a>
+            </div>
+            <div className="mt-6 text-sm text-gray-500">위치: 서울 캠퍼스 제과제빵 실습동 · 전화: 02-123-4567</div>
+          </div>
+          <div className="rounded-2xl overflow-hidden shadow-lg">
+            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=1200&q=80&auto=format&fit=crop" alt="제과제빵 이미지" className="w-full h-64 object-cover" />
+          </div>
+        </section>
+
+        {/* About */}
+        <section id="about" className="bg-white rounded-2xl p-6 shadow">
+          <h3 className="text-2xl font-bold">과 소개</h3>
+          <p className="mt-3 text-gray-700">제과제빵과는 전통 제과기술과 최신 베이커리 트렌드를 결합한 실무 교육을 제공합니다. 학생들은 반죽의 과학, 발효 관리, 디자인과 포장, 위생 관리를 배웁니다. 또한 산학 협력으로 현장 실습과 인턴십 기회를 제공합니다.</p>
+          <ul className="mt-4 grid sm:grid-cols-2 gap-3">
+            <li className="p-3 border rounded-lg">현장 실습 중심 교육</li>
+            <li className="p-3 border rounded-lg">창업 및 취업 지원</li>
+            <li className="p-3 border rounded-lg">국내외 대회 참가</li>
+            <li className="p-3 border rounded-lg">식품 안전 및 위생 교육</li>
+          </ul>
+        </section>
+
+        {/* Programs */}
+        <section id="programs" className="p-6">
+          <h3 className="text-2xl font-bold">교육과정</h3>
+          <div className="mt-4 grid md:grid-cols-2 gap-6">
+            {programs.map((p) => (
+              <div key={p.title} className="p-4 border rounded-lg bg-white shadow-sm">
+                <h4 className="font-semibold">{p.title}</h4>
+                <p className="text-gray-600 mt-2 text-sm">{p.desc}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Gallery */}
+        <section id="gallery" className="p-6 bg-white rounded-2xl shadow">
+          <h3 className="text-2xl font-bold">갤러리</h3>
+          <p className="text-sm text-gray-500 mt-1">학생 작품과 실습 현장 사진</p>
+          <div className="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=800&q=60&auto=format&fit=crop" alt="gallery1" className="w-full h-32 object-cover rounded-lg" />
+            <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800&q=60&auto=format&fit=crop" alt="gallery2" className="w-full h-32 object-cover rounded-lg" />
+            <img src="https://images.unsplash.com/photo-1527515637469-8f8f9f1d0c6f?w=800&q=60&auto=format&fit=crop" alt="gallery3" className="w-full h-32 object-cover rounded-lg" />
+            <img src="https://images.unsplash.com/photo-1505250469679-203ad9ced0cb?w=800&q=60&auto=format&fit=crop" alt="gallery4" className="w-full h-32 object-cover rounded-lg" />
+          </div>
+        </section>
+
+        {/* Faculty */}
+        <section id="faculty" className="p-6">
+          <h3 className="text-2xl font-bold">교수진</h3>
+          <div className="mt-4 grid sm:grid-cols-2 gap-4">
+            {faculty.map((f) => (
+              <div key={f.name} className="p-4 border rounded-lg bg-white flex items-center gap-4">
+                <div className="w-14 h-14 rounded-full bg-amber-200 flex items-center justify-center">{f.name.split(" ")[0].slice(0,1)}</div>
+                <div>
+                  <div className="font-semibold">{f.name}</div>
+                  <div className="text-sm text-gray-600">{f.role}</div>
+                  <div className="text-xs text-gray-500 mt-1">{f.email}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Contact / Apply */}
+        <section id="contact" className="p-6 bg-white rounded-2xl shadow">
+          <h3 className="text-2xl font-bold">문의 및 상담</h3>
+          <p className="text-sm text-gray-500 mt-1">입학/수업 관련 문의를 남겨주세요. (메일 또는 전화)</p>
+          <form className="mt-4 grid gap-3 sm:grid-cols-2">
+            <input type="text" placeholder="이름" className="p-3 border rounded" />
+            <input type="email" placeholder="이메일" className="p-3 border rounded" />
+            <input type="text" placeholder="전화번호" className="p-3 border rounded" />
+            <select className="p-3 border rounded">
+              <option>상담 유형 선택</option>
+              <option>입학상담</option>
+              <option>교육과정 문의</option>
+              <option>산학연계/실습</option>
+            </select>
+            <textarea placeholder="문의 내용" className="p-3 border rounded sm:col-span-2" rows={4}></textarea>
+            <div className="sm:col-span-2 flex gap-3">
+              <button type="button" className="px-4 py-2 bg-amber-400 text-white rounded">보내기</button>
+              <button type="reset" className="px-4 py-2 border rounded">초기화</button>
+            </div>
+          </form>
+        </section>
+
+        {/* Footer / Apply CTA */}
+        <section id="apply" className="p-6 text-center">
+          <div className="max-w-3xl mx-auto bg-gradient-to-r from-amber-100 to-white p-6 rounded-2xl shadow">
+            <h4 className="text-xl font-bold">지원 안내</h4>
+            <p className="mt-2 text-sm text-gray-600">매 학기 실기 위주 선발 전형이 진행됩니다. 자세한 전형 일정은 학교 입학처를 확인하세요.</p>
+            <div className="mt-4">
+              <a href="#contact" className="inline-block px-6 py-2 bg-amber-400 text-white rounded-full">상담 신청하기</a>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="bg-gray-50 border-t mt-8">
+        <div className="max-w-6xl mx-auto p-6 flex flex-col md:flex-row justify-between items-center text-sm text-gray-600">
+          <div>© {new Date().getFullYear()} 제과제빵과 · 서울캠퍼스</div>
+          <div className="mt-3 md:mt-0">주소: 서울특별시 예시구 예시로 123 · 전화: 02-123-4567</div>
+        </div>
+      </footer>
+    </div>
+  );
+}
